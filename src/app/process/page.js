@@ -1,39 +1,17 @@
-export default function Process() {
-  const steps = [
-    { num: "01", title: "Discover", desc: "We talk about your goals, vision, and needs." },
-    { num: "02", title: "Design", desc: "I create a custom design for your approval." },
-    { num: "03", title: "Build", desc: "I turn the design into a fast, modern website." },
-    { num: "04", title: "Launch", desc: "Your website goes live and starts working for you." },
-  ];
+export const metadata={title:"Our Process",description:"Discover the clear six-stage process SDASites uses for discovery, strategy, design, development, testing, and launch."};
 
-  return (
-    <main className="flex-1 py-24 px-6 md:px-16">
-      <div className="max-w-6xl mx-auto">
-        <p className="text-gold text-xs tracking-widest uppercase mb-4 flex items-center gap-2">
-          <span className="w-6 h-px bg-gold inline-block" />
-          The Process
-        </p>
-        <h1 className="font-display text-5xl mb-6 max-w-xl">How It Works</h1>
-        <p className="text-gray mb-16 max-w-md">
-          A simple, focused process to bring your vision to life — with
-          clarity and results.
-        </p>
+const stages=[
+ ["01","Initial Discovery","Understand the client's business, goals, audience, brand identity, and website requirements."],
+ ["02","Planning & Strategy","Establish the website structure, pages, content requirements, and design direction."],
+ ["03","Visual Design","Develop layouts, visual identity, typography, colours, and the overall user experience."],
+ ["04","Development","Turn the approved design into a functioning, responsive website."],
+ ["05","Testing & Optimization","Check responsive layouts, navigation, functionality, accessibility, and performance."],
+ ["06","Launch","Prepare the completed website and publish it in a controlled final step."],
+];
 
-        <div className="relative">
-          <div className="hidden md:block absolute top-7 left-0 w-full h-px bg-border" />
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-10 relative">
-            {steps.map((step) => (
-              <div key={step.num} className="text-center md:text-left">
-                <div className="w-14 h-14 mx-auto md:mx-0 mb-4 rounded-full border border-gold/40 bg-background flex items-center justify-center text-sm relative z-10">
-                  {step.num}
-                </div>
-                <h3 className="text-lg mb-2">{step.title}</h3>
-                <p className="text-gray text-sm leading-relaxed">{step.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </main>
-  );
+export default function Process(){
+ return <main className="page">
+  <section className="page-hero"><div className="container"><p className="eyebrow">Our Process</p><h1>A Clear Process. A Better Experience.</h1><p className="body-copy">A structured approach keeps each website project understandable, organized, and aligned from first conversation to launch.</p></div></section>
+  <section className="section"><div className="container timeline">{stages.map(([n,title,copy])=><article className="timeline-item" key={n}><div className="timeline-number">{n}</div><div className="timeline-content"><h2>{title}</h2><p>{copy}</p></div></article>)}</div></section>
+ </main>
 }

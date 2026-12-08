@@ -1,38 +1,45 @@
-import { Inter, Playfair_Display } from "next/font/google";
+import { Inter, Manrope } from "next/font/google";
 import "./globals.css";
-import Sidebar from "./components/Sidebar";
+import Header from "./components/Header";
 import Footer from "./components/Footer";
 
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
 });
 
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
 });
 
 export const metadata = {
-  title: "SDA Sites | Web Design & Development",
-  description: "Modern, high-performance websites that help businesses look premium, build trust, and turn visitors into customers.",
+  metadataBase: new URL("https://www.sdasites.ca"),
+  title: {
+    default: "SDASites | Professional Website Design & Development",
+    template: "%s | SDASites",
+  },
+  description: "SDASites creates thoughtful, high-performance business websites, digital experiences, website redesigns, AI-powered solutions, and SEO foundations.",
+  openGraph: {
+    title: "SDASites | Digital Design & Development",
+    description: "Modern websites and digital experiences built with purpose.",
+    type: "website",
+  },
 };
 
 export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${playfair.variable} h-full antialiased`}
+      className={`${inter.variable} ${manrope.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-background text-foreground">
-        <Sidebar />
-        <div className="md:pl-56 flex flex-col flex-1">
-          {children}
-          <Footer />
-        </div>
+      <body className="min-h-full">
+        <Header />
+        {children}
+        <Footer />
+        <a className="whatsapp" href="https://wa.me/14373141010" target="_blank" rel="noreferrer" aria-label="Contact SDASites on WhatsApp">WA</a>
       </body>
     </html>
   );

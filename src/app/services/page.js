@@ -1,63 +1,28 @@
-export default function Services() {
-  return (
-    <main className="flex-1 py-24 px-6 md:px-16">
-      <div className="max-w-6xl mx-auto">
-        <p className="text-gold text-xs tracking-widest uppercase mb-4 flex items-center gap-2">
-          <span className="w-6 h-px bg-gold inline-block" />
-          What I Do
-        </p>
-        <h1 className="font-display text-5xl mb-6 max-w-xl">
-          Everything you need to go from idea to a fully functional,
-          high-performing website.
-        </h1>
+import Link from "next/link";
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16">
-          {[
-            {
-              icon: "🖥️",
-              title: "Web Design",
-              desc: "Beautiful, modern designs that make an impact and convert visitors into customers.",
-            },
-            {
-              icon: "⚙️",
-              title: "Development",
-              desc: "Clean, fast, and scalable websites built with best practices from the ground up.",
-            },
-            {
-              icon: "✨",
-              title: "Brand Experience",
-              desc: "More than just a website — it's your digital identity, designed to be remembered.",
-            },
-          ].map((service) => (
-            <div
-              key={service.title}
-              className="bg-card border border-border rounded-2xl p-8 hover:border-gold transition-all duration-300"
-            >
-              <div className="w-12 h-12 rounded-full bg-gold/10 flex items-center justify-center text-2xl mb-6">
-                {service.icon}
-              </div>
-              <h3 className="text-xl mb-3">{service.title}</h3>
-              <p className="text-gray text-sm leading-relaxed">{service.desc}</p>
-            </div>
-          ))}
-        </div>
+export const metadata={title:"Website Design & Development Services",description:"Explore SDASites website design, development, AI-powered website solutions, redesign, and SEO services."};
 
-        <div className="mt-20 pt-16 border-t border-border text-center">
-          <h2 className="font-display text-3xl mb-6">
-            Not sure what you need?
-          </h2>
-          <p className="text-gray mb-8 max-w-md mx-auto">
-            Let's talk through your project and figure out the right
-            approach together.
-          </p>
-          <a
-            href="/contact"
-            className="inline-block bg-gold text-background px-8 py-3.5 rounded-full text-sm hover:bg-gold-light transition-all duration-300"
-          >
-            Get In Touch →
-          </a>
-        </div>
-      </div>
-    </main>
-  );
+const services=[
+ {id:"design",n:"01",title:"Website Design & Development",copy:"Custom websites combine clear communication with a visual system made specifically for your business. We consider layout, navigation, content hierarchy, and conversion paths from the beginning.",features:["Custom page layouts","Professional visual design","Responsive development","Modern user experiences","Navigation and functionality","Contact forms","Business-focused structure"]},
+ {id:"ai",n:"02",title:"AI-Powered Websites",copy:"Where practical, AI-assisted features can create more useful digital experiences. Every integration is considered for the visitor and the business, with automation and privacy in mind.",features:["Intelligent interactions","AI-assisted tools","Workflow automation","Modern integrations","Improved customer support","Implementation planning"]},
+ {id:"redesign",n:"03",title:"Website Redesign",copy:"A redesign gives an existing website a clear visual and functional direction. The focus is on improving usability, mobile behavior, speed, content organization, and visual consistency.",features:["Modern visual identity","Improved navigation","Better mobile experience","Updated layouts","Performance improvements","Clearer content hierarchy"]},
+ {id:"seo",n:"04",title:"Search Engine Optimization",copy:"SEO begins with a technically sound, understandable website. We build search-conscious pages with clean structure, useful metadata, accessible content, and indexable fundamentals.",features:["Search-friendly structure","Metadata optimization","Technical SEO foundations","Image optimization","Semantic headings","Local SEO foundations"]},
+];
+
+export default function Services(){
+ return <main className="page">
+  <section className="page-hero"><div className="container"><p className="eyebrow">Services</p><h1>Digital Solutions Designed Around Your Business.</h1><p className="body-copy">Professional website design and web development shaped around how your organization works and how people use your digital experience.</p></div></section>
+  {services.map((service,index)=><section id={service.id} className={`service-detail ${index%2?"alt":""}`} key={service.id}><div className="container service-detail-grid">
+   <div><span className="service-number">{service.n}</span><h2>{service.title}</h2><Link href="/contact" className="text-link">Discuss this service <span>↗</span></Link></div>
+   <div><p className="body-copy">{service.copy}</p><div className="feature-list">{service.features.map((feature)=><div className="feature" key={feature}>{feature}</div>)}</div></div>
+  </div></section>)}
+  <section className="section"><div className="container faq-grid"><div><p className="eyebrow">Frequently Asked</p><h2>Common Questions.</h2></div><div className="faq">
+   <details open><summary>What does a website design project include?</summary><p>Scope varies by project, but typically includes visual direction, page layouts, responsive development, content structure, testing, and launch preparation.</p></details>
+   <details><summary>How is pricing determined?</summary><p>Project pricing depends on scope, pages, content, integrations, and technical requirements. We provide a clear proposal after discovery.</p></details>
+   <details><summary>How long does a website take?</summary><p>Timelines depend on project scope and content readiness. Timing is agreed clearly before work begins.</p></details>
+   <details><summary>Can revisions be included?</summary><p>Yes. Revision stages and feedback rounds are established in the project proposal so decisions stay organized.</p></details>
+   <details><summary>Do you provide hosting and maintenance?</summary><p>Hosting, deployment, and ongoing maintenance can be discussed as separate requirements based on the needs of the project.</p></details>
+   <details><summary>Can you guarantee SEO rankings?</summary><p>No responsible provider can guarantee rankings. SEO work creates a stronger technical and content foundation for search engines and potential customers.</p></details>
+  </div></div></section>
+ </main>
 }

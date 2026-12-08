@@ -1,48 +1,28 @@
+"use client";
+
+import { useState } from "react";
+
+const projects = [
+  { name:"YourLimo.ca", category:"Luxury Websites", kind:"Luxury transportation", url:"https://yourlimo.ca", dark:false },
+  { name:"1954 Bourbon & Smoke", category:"Business Websites", kind:"Hospitality", url:"https://1954-bourbon-smoke.base44.app", dark:true },
+];
+
 export default function Work() {
-  const projects = [
-    {
-      name: "YourLimo.ca",
-      desc: "A premium limousine service website — luxury, seamless, and high-converting.",
-      url: "https://yourlimo.ca",
-    },
-    {
-      name: "1954 Bourbon & Smoke",
-      desc: "A premium St. Catharines smokehouse with slow-smoked BBQ and handcrafted bourbon cocktails.",
-      url: "https://1954-bourbon-smoke.base44.app",
-    },
-  ];
-
+  const [filter,setFilter] = useState("All Projects");
+  const filters=["All Projects","Business Websites","Luxury Websites","Service Businesses","Other Projects"];
+  const visible=projects.filter((p)=>filter==="All Projects"||p.category===filter);
   return (
-    <main className="flex-1 py-24 px-6 md:px-16">
-      <div className="max-w-6xl mx-auto">
-        <p className="text-gold text-xs tracking-widest uppercase mb-4 flex items-center gap-2">
-          <span className="w-6 h-px bg-gold inline-block" />
-          My Work
-        </p>
-        <h1 className="font-display text-5xl mb-16">Featured Projects</h1>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {projects.map((project) => (
-            <a
-              key={project.name}
-              href={project.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group border border-border rounded-2xl overflow-hidden hover:border-gold transition-all duration-300 block"
-            >
-              <div className="h-56 bg-black flex items-center justify-center">
-                <p className="font-display italic text-3xl text-white text-center px-4">
-                  {project.name}
-                </p>
-              </div>
-              <div className="p-6">
-                <h3 className="text-xl mb-2">{project.name}</h3>
-                <p className="text-gray text-sm">{project.desc}</p>
-              </div>
-            </a>
-          ))}
-        </div>
-      </div>
+    <main className="page">
+      <section className="page-hero"><div className="container"><p className="eyebrow">Our Work</p><h1>Designed With Purpose. Built To Perform.</h1><p className="body-copy">Explore a selection of websites and digital experiences created by SDASites.</p></div></section>
+      <section className="section"><div className="container">
+        <div className="filter-bar" aria-label="Portfolio categories">{filters.map((item)=><button key={item} type="button" className={filter===item?"active":""} onClick={()=>setFilter(item)}>{item}</button>)}</div>
+        {visible.length ? <div className="portfolio-grid">{visible.map((project)=><article className="portfolio-item" key={project.name}>
+          <a href={project.url} target="_blank" rel="noreferrer" aria-label={`Visit ${project.name}`}>
+            <div className="portfolio-media"><div className={`preview-window ${project.dark?"dark":""}`}><div className="preview-logo">{project.name}</div><div className="preview-title">{project.name==="YourLimo.ca"?"Arrive with distinction.":"Bourbon & Smoke"}</div></div></div>
+          </a>
+          <div className="portfolio-meta"><div><p>{project.kind}</p><h2>{project.name}</h2></div><a href={project.url} target="_blank" rel="noreferrer">Visit Website ↗</a></div>
+        </article>)}</div> : <div className="empty-state"><p className="eyebrow" style={{justifyContent:"center"}}>Portfolio</p><h2>No projects in this category yet.</h2><p className="body-copy">More work will appear here as the portfolio grows.</p></div>}
+      </div></section>
     </main>
   );
 }

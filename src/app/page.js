@@ -1,136 +1,131 @@
+import Link from "next/link";
+
+const services = [
+  ["01", "Web Design & Development", "Custom-designed websites built around your business, audience, and goals."],
+  ["02", "AI-Powered Websites", "Modern experiences enhanced by intelligent features and practical automation."],
+  ["03", "Website Redesign", "A clearer, faster, and more responsive experience for an outdated website."],
+  ["04", "Search Engine Optimization", "Search-conscious structure, metadata, content, and technical foundations."],
+];
+
+export const metadata = {
+  title: "Professional Website Design & Development",
+  description: "SDASites creates modern business websites, responsive web experiences, website redesigns, AI-powered solutions, and SEO foundations.",
+};
+
 export default function Home() {
   return (
-    <main className="flex-1">
-      {/* HERO */}
-      <section className="relative min-h-screen flex items-center px-6 md:px-16 py-20 overflow-hidden">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center max-w-7xl mx-auto w-full">
-          <div>
-            <p className="text-gold text-xs tracking-widest uppercase mb-4 flex items-center gap-2">
-              <span className="w-6 h-px bg-gold inline-block" />
-              Web Design & Development
-            </p>
-            <h1 className="font-display text-5xl md:text-6xl leading-[1.1] mb-6">
-              I turn ideas into
-              <br />
-              digital <span className="italic text-gold">experiences.</span>
-            </h1>
-            <p className="text-gray max-w-md mb-10">
-              Modern, high-performance websites that help businesses look
-              premium, build trust, and turn visitors into customers.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <a
-                href="/contact"
-                className="bg-gold text-background px-7 py-3.5 rounded-full text-sm hover:bg-gold-light transition-all duration-300"
-              >
-                Start a Project →
-              </a>
-              <a
-                href="/work"
-                className="border border-border text-foreground px-7 py-3.5 rounded-full text-sm hover:border-gold hover:text-gold transition-all duration-300"
-              >
-                View My Work →
-              </a>
+    <main id="top" className="page">
+      <section className="hero">
+        <div className="hero-orbit" aria-hidden="true" />
+        <div className="hero-inner">
+          <p className="eyebrow reveal">Independent digital design & development studio</p>
+          <h1 className="reveal reveal-delay">Digital Experiences.<br />Built To Move<br /><em>Businesses Forward.</em></h1>
+          <p className="hero-copy reveal reveal-delay">We design and develop modern websites that help businesses establish their presence, connect with customers, and grow online.</p>
+          <div className="hero-actions reveal reveal-delay">
+            <Link href="/work" className="button button-dark">Explore Our Work <span>↗</span></Link>
+            <Link href="/contact" className="button button-light">Start A Project <span>↗</span></Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="showcase" aria-label="Website showcase">
+        <div className="browser-stage">
+          <div className="browser">
+            <div className="browser-bar"><i /><i /><i /></div>
+            <div className="mock-site">
+              <div className="mock-copy">
+                <span>Private transportation</span>
+                <strong>Travel with distinction.</strong>
+                <p>Contemporary presentation for a premium limousine service.</p>
+              </div>
+              <div className="mock-image" aria-label="Temporary design preview" />
             </div>
           </div>
-
-          <div className="relative h-[400px] md:h-[560px] rounded-2xl overflow-hidden bg-card border border-border flex items-center justify-center">
-            <p className="text-gray text-sm">Your photo goes here</p>
-            <p className="font-display italic text-gold text-2xl absolute bottom-6 right-6">
-              SDA
-            </p>
+          <div className="phone" aria-label="Mobile website preview">
+            <strong>Distinctive travel.</strong>
+            <div />
           </div>
         </div>
       </section>
 
-      {/* FEATURED WORK */}
-      <section className="py-24 px-6 md:px-16 bg-card border-y border-border">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+      <section className="section">
+        <div className="container intro-grid">
+          <p className="eyebrow">01 / Introduction</p>
           <div>
-            <p className="text-gold text-xs tracking-widest uppercase mb-4 flex items-center gap-2">
-              <span className="w-6 h-px bg-gold inline-block" />
-              Featured Work
-            </p>
-            <h2 className="font-display text-4xl mb-4">YourLimo.ca</h2>
-            <p className="text-gray mb-8 max-w-sm">
-              A premium limousine service website designed for a luxury,
-              seamless, and high-converting experience.
-            </p>
-            <a
-              href="https://yourlimo.ca"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gold text-sm hover:underline"
-            >
-              View Project →
-            </a>
-          </div>
-
-          <div className="relative rounded-2xl overflow-hidden border border-border bg-black h-72 flex items-center justify-center">
-            <p className="font-display italic text-3xl text-white text-center px-4">
-              Your<span className="text-gold">Limo</span>
-            </p>
+            <h2>More Than Just A Website.</h2>
+            <p className="body-copy">Your website is often the first interaction customers have with your business. We create thoughtful digital experiences that combine design, functionality, and modern technology to help businesses stand out.</p>
+            <Link href="/about" className="text-link">Discover SDASites <span>↗</span></Link>
           </div>
         </div>
       </section>
 
-      {/* ABOUT TEASER */}
-      <section className="py-24 px-6 md:px-16">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-          <div className="relative h-80 rounded-2xl overflow-hidden bg-card border border-border flex items-center justify-center order-2 md:order-1">
-            <p className="text-gray text-sm">Your photo goes here</p>
+      <section className="section">
+        <div className="container">
+          <p className="eyebrow">02 / Services</p>
+          <div className="services-grid">
+            {services.map(([number, title, text]) => (
+              <Link key={title} href="/services" className="service-card">
+                <span className="service-icon">{number}</span>
+                <h3>{title}</h3>
+                <p>{text}</p>
+                <span className="service-arrow" aria-hidden="true">↗</span>
+              </Link>
+            ))}
           </div>
+        </div>
+      </section>
 
-          <div className="order-1 md:order-2">
-            <p className="text-gold text-xs tracking-widest uppercase mb-4 flex items-center gap-2">
-              <span className="w-6 h-px bg-gold inline-block" />
-              About Me
-            </p>
-            <h2 className="font-display text-4xl mb-2">I'm SDA.</h2>
-            <p className="text-gold text-xs tracking-widest uppercase mb-6">
-              Designer / Developer / Creative
-            </p>
-            <p className="text-gray mb-8 max-w-sm">
-              I'm a web designer and developer who turns ideas into modern,
-              high-performing websites. I work with businesses and brands
-              that want to stand out, build trust, and create a lasting
-              impression online.
-            </p>
-            <a href="/about" className="text-gold text-sm hover:underline">
-              More About Me →
+      <section className="section work-section">
+        <div className="container">
+          <div className="section-heading">
+            <div><p className="eyebrow">03 / Selected Work</p><h2>Selected Work.</h2></div>
+            <Link href="/work" className="text-link">View All Projects <span>↗</span></Link>
+          </div>
+          <div className="project-grid">
+            <a href="https://yourlimo.ca" target="_blank" rel="noreferrer" className="project-card">
+              <div className="project-preview">
+                <div className="preview-window">
+                  <div className="preview-logo">YourLimo.ca</div>
+                  <div className="preview-title">Arrive<br />with distinction.</div>
+                </div>
+              </div>
+              <div className="project-info"><div><p>Luxury Transportation</p><h3>YourLimo.ca</h3></div><span>↗</span></div>
+            </a>
+            <a href="https://1954-bourbon-smoke.base44.app" target="_blank" rel="noreferrer" className="project-card">
+              <div className="project-preview">
+                <div className="preview-window dark">
+                  <div className="preview-logo">1954</div>
+                  <div className="preview-title">Bourbon & Smoke</div>
+                </div>
+              </div>
+              <div className="project-info"><div><p>Hospitality</p><h3>1954 Bourbon & Smoke</h3></div><span>↗</span></div>
             </a>
           </div>
         </div>
       </section>
 
-      {/* CLOSING CTA */}
-      <section className="py-24 px-6 md:px-16 bg-card border-t border-border">
-        <div className="max-w-3xl mx-auto text-center">
-          <p className="text-gold text-xs tracking-widest uppercase mb-4">
-            Let's Work Together
-          </p>
-          <h2 className="font-display text-4xl md:text-5xl mb-6">
-            Ready to build something great?
-          </h2>
-          <p className="text-gray mb-10 max-w-lg mx-auto">
-            Have a project in mind or just want to talk? I'd love to hear
-            about it. Let's create something amazing together.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a
-              href="/contact"
-              className="bg-gold text-background px-8 py-3.5 rounded-full text-sm hover:bg-gold-light transition-all duration-300"
-            >
-              Start a Project →
-            </a>
-            <a
-              href="/contact"
-              className="border border-border text-foreground px-8 py-3.5 rounded-full text-sm hover:border-gold hover:text-gold transition-all duration-300"
-            >
-              Contact Me →
-            </a>
+      <section className="section">
+        <div className="container advantages">
+          <div><p className="eyebrow">04 / Why SDASites</p><h2>Thoughtful Design.<br />Smarter Development.</h2></div>
+          <div className="advantage-list">
+            {["Custom-designed websites","Responsive across all devices","Modern development techniques","Performance-focused implementation","SEO-conscious structure","Attention to detail","Professional communication"].map((item, index) => (
+              <div className="advantage" key={item}><span>0{index + 1}</span><p>{item}</p></div>
+            ))}
           </div>
         </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <div className="section-heading"><div><p className="eyebrow">05 / Process</p><h2>A clear path forward.</h2></div><Link href="/process" className="text-link">Full Process <span>↗</span></Link></div>
+          <div className="process-preview">
+            {[["01","Discover","Understand the business, goals, audience, and requirements."],["02","Design","Develop the visual direction and website experience."],["03","Develop","Build, optimize, and refine the approved website."],["04","Launch","Test, finalize, and publish the finished website."]].map(([n,t,d]) => <div className="process-step" key={n}><span>{n}</span><h3>{t}</h3><p>{d}</p></div>)}
+          </div>
+        </div>
+      </section>
+
+      <section className="cta-section">
+        <div><p className="eyebrow" style={{justifyContent:"center"}}>Start a Conversation</p><h2>Let&apos;s Build Something Exceptional.</h2><p>Have an idea, a business, or a website that needs a new direction?</p><Link href="/contact" className="button button-dark">Start Your Project <span>↗</span></Link></div>
       </section>
     </main>
   );
