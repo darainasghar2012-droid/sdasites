@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 const services = [
   ["01", "Web Design & Development", "Custom-designed websites built around your business, audience, and goals."],
@@ -28,23 +29,36 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="showcase" aria-label="Website showcase">
-        <div className="browser-stage">
+      <section className="showcase" aria-label="Featured website showcase">
+        <div className="showcase-inner">
+          <div className="showcase-heading">
+            <div>
+              <p className="eyebrow">Featured Digital Experience</p>
+              <h2>Niagara Black Limousine</h2>
+            </div>
+            <p className="showcase-caption">A refined booking experience, shaped for the journey.</p>
+          </div>
+          <div className="browser-stage">
           <div className="browser">
-            <div className="browser-bar"><i /><i /><i /></div>
+            <div className="browser-bar">
+              <div className="browser-dots"><i /><i /><i /></div>
+              <span>NIAGARA BLACK LIMOUSINE&nbsp; / &nbsp;BOOKING EXPERIENCE</span>
+            </div>
             <div className="mock-site">
-              <div className="mock-copy">
-                <span>Private transportation</span>
-                <strong>Travel with distinction.</strong>
-                <p>Contemporary presentation for a premium limousine service.</p>
-              </div>
-              <div className="mock-image" aria-label="Temporary design preview" />
+              <Image
+                src="/niagara-limousine-preview.png"
+                alt="Niagara Black Limousine website booking screen"
+                fill
+                sizes="(max-width: 900px) 100vw, 1180px"
+                className="showcase-image"
+              />
             </div>
           </div>
-          <div className="phone" aria-label="Mobile website preview">
-            <strong>Distinctive travel.</strong>
-            <div />
+          <div className="showcase-note">
+            <span className="showcase-note-mark">N</span>
+            <div><strong>Made to make an impression.</strong><p>Clear booking flow. Confident luxury. A distinctive first look.</p></div>
           </div>
+        </div>
         </div>
       </section>
 
