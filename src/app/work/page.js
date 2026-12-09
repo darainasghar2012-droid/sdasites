@@ -9,7 +9,7 @@ const projects = [
     category: "Luxury Websites",
     kind: "Limousine booking experience",
     summary: "A composed, conversion-focused booking experience for premium travel.",
-    image: "/niagara-limousine-preview.png",
+    image: "/niagara-limousine-preview-4k.png",
     art: "niagara",
     tags: ["Luxury", "Booking experience", "Responsive"],
   },
@@ -102,7 +102,7 @@ export default function Work() {
               {visible.map((project, index) => (
                 <article className={`portfolio-item${index === 0 && filter === "All Projects" ? " portfolio-item-featured" : ""}`} key={project.name}>
                   <div className={`portfolio-media portfolio-media-${project.art}`}>
-                    <ProjectArtwork project={project} priority={project.image === "/niagara-limousine-preview.png"} />
+                    <ProjectArtwork project={project} priority={project.image === "/niagara-limousine-preview-4k.png"} />
                     <span className="portfolio-number">0{projects.indexOf(project) + 1}</span>
                   </div>
                   <div className="portfolio-meta">

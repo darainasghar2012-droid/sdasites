@@ -66,6 +66,8 @@ export default function Header() {
               key={link.href}
               href={link.href}
               className={pathname === link.href ? "active" : ""}
+              onClick={() => setOpen(false)}
+              aria-current={pathname === link.href ? "page" : undefined}
             >
               <span>0{index + 1}</span>{link.name}
             </Link>

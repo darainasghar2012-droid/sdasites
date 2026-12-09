@@ -32,7 +32,7 @@ export default function Home() {
           <Link className="hero-feature" href="/work" aria-label="View featured project: Niagara Black Limousine">
             <div className="hero-feature-image">
               <Image
-                src="/niagara-limousine-preview.png"
+                src="/niagara-limousine-preview-4k.png"
                 alt="Niagara Black Limousine website booking screen"
                 fill
                 sizes="(max-width: 900px) 100vw, 52vw"

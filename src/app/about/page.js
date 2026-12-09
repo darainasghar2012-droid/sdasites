@@ -7,7 +7,10 @@ export default function About(){
  return <main className="page">
   <section className="page-hero"><div className="container"><p className="eyebrow">About</p><h1>Behind Every Great Digital Experience Is A Thoughtful Approach.</h1></div></section>
   <section className="section"><div className="container portrait-grid">
-   <div className="portrait-placeholder"><Image src="/darain-photo.png" alt="SDASites founder" width={800} height={1000} sizes="(max-width: 900px) 100vw, 40vw" priority /></div>
+   <div className="portrait-placeholder">
+    <Image src="/darain-portrait.png" alt="Portrait of the SDASites founder" width={768} height={768} sizes="(max-width: 900px) 100vw, 40vw" className="portrait-photo" priority />
+    <div className="portrait-caption"><span className="portrait-caption-mark">S</span><span><b>FOUNDER</b><small>SDASITES · DIGITAL STUDIO</small></span></div>
+   </div>
    <div><p className="eyebrow">The Vision</p><h2>Purpose over unnecessary complexity.</h2><p className="body-copy">SDASites was created with a simple vision: to help businesses establish a stronger digital presence through thoughtful design, modern development, and innovative technology.</p><p className="body-copy">The approach begins with listening. Each project considers the people behind the business, the audience it serves, and the role the website needs to play. The result is a digital experience with a clear purpose rather than a generic collection of screens.</p><Link href="/contact" className="text-link">Start a conversation <span>↗</span></Link></div>
   </div></section>
   <section className="section" style={{background:"var(--off)"}}><div className="container"><p className="eyebrow">Our Approach</p><div className="values-grid">
