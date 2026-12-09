@@ -2,11 +2,12 @@ import { Inter, Manrope } from "next/font/google";
 import "./globals.css";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
+import Intro from "./components/Intro";
 
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
 const manrope = Manrope({
@@ -36,6 +37,7 @@ export default function RootLayout({ children }) {
       className={`${inter.variable} ${manrope.variable} h-full antialiased`}
     >
       <body className="min-h-full">
+        <Intro />
         <Header />
         {children}
         <Footer />

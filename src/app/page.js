@@ -19,46 +19,33 @@ export default function Home() {
       <section className="hero">
         <div className="hero-orbit" aria-hidden="true" />
         <div className="hero-inner">
-          <p className="eyebrow reveal">Independent digital design & development studio</p>
-          <h1 className="reveal reveal-delay">Digital Experiences.<br />Built To Move<br /><em>Businesses Forward.</em></h1>
-          <p className="hero-copy reveal reveal-delay">We design and develop modern websites that help businesses establish their presence, connect with customers, and grow online.</p>
-          <div className="hero-actions reveal reveal-delay">
-            <Link href="/work" className="button button-dark">Explore Our Work <span>↗</span></Link>
-            <Link href="/contact" className="button button-light">Start A Project <span>↗</span></Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="showcase" aria-label="Featured website showcase">
-        <div className="showcase-inner">
-          <div className="showcase-heading">
-            <div>
-              <p className="eyebrow">Featured Digital Experience</p>
-              <h2>Niagara Black Limousine</h2>
+          <div className="hero-content">
+            <p className="eyebrow reveal"><span className="availability-dot" /> Independent digital design & development studio</p>
+            <h1 className="reveal reveal-delay">Make your<br />next move<br /><em>unforgettable.</em></h1>
+            <p className="hero-copy reveal reveal-delay">Thoughtful strategy. Distinctive design. High-performing websites built to move your business forward.</p>
+            <div className="hero-actions reveal reveal-delay">
+              <Link href="/work" className="button button-dark">Explore Our Work <span>↗</span></Link>
+              <Link href="/contact" className="button button-light">Start A Project <span>↗</span></Link>
             </div>
-            <p className="showcase-caption">A refined booking experience, shaped for the journey.</p>
+            <div className="hero-proof"><span>CRAFTED WITH INTENTION</span><i /> <span>BUILT TO PERFORM</span></div>
           </div>
-          <div className="browser-stage">
-          <div className="browser">
-            <div className="browser-bar">
-              <div className="browser-dots"><i /><i /><i /></div>
-              <span>NIAGARA BLACK LIMOUSINE&nbsp; / &nbsp;BOOKING EXPERIENCE</span>
-            </div>
-            <div className="mock-site">
+          <Link className="hero-feature" href="/work" aria-label="View featured project: Niagara Black Limousine">
+            <div className="hero-feature-image">
               <Image
                 src="/niagara-limousine-preview.png"
                 alt="Niagara Black Limousine website booking screen"
                 fill
-                sizes="(max-width: 900px) 100vw, 1180px"
-                className="showcase-image"
+                sizes="(max-width: 900px) 100vw, 52vw"
+                priority
               />
+              <span className="hero-feature-stamp">SELECTED WORK <b>01</b></span>
+              <span className="hero-feature-open" aria-hidden="true">↗</span>
             </div>
-          </div>
-          <div className="showcase-note">
-            <span className="showcase-note-mark">N</span>
-            <div><strong>Made to make an impression.</strong><p>Clear booking flow. Confident luxury. A distinctive first look.</p></div>
-          </div>
-        </div>
+            <div className="hero-feature-caption">
+              <div><span>Luxury transport · Digital experience</span><strong>Niagara Black Limousine</strong></div>
+              <span className="hero-feature-link">Explore project <b>↗</b></span>
+            </div>
+          </Link>
         </div>
       </section>
 
